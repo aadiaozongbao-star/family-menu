@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>家庭点餐系统</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+font-family: Arial;
+margin:0;
+background:#f5f5f5;
+}
+
+.header{
+background:#07c160;
+color:white;
+padding:20px;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+}
+
+.container{
+padding:15px;
+}
+
+.card{
+background:white;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+button{
+background:#07c160;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+}
+
+.cart{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#333;
+color:white;
+padding:10px 15px;
+border-radius:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🍱 家庭点餐系统</div>
+
+<div class="container">
+
+<div class="card">
+<span>鱼香肉丝</span>
+<button onclick="add('鱼香肉丝')">加入</button>
+</div>
+
+<div class="card">
+<span>宫保鸡丁</span>
+<button onclick="add('宫保鸡丁')">加入</button>
+</div>
+
+<div class="card">
+<span>西红柿炒蛋</span>
+<button onclick="add('西红柿炒蛋')">加入</button>
+</div>
+
+</div>
+
+<div class="cart" onclick="showCart()">
+🛒 购物车 (<span id="count">0</span>)
+</div>
+
+<script>
+let cart=[];
+
+function add(name){
+cart.push(name);
+document.getElementById("count").innerText=cart.length;
+alert("已加入：" + name);
+}
+
+function showCart(){
+alert("购物车：\n" + cart.join("\n"));
+}
+</script>
+
+</body>
+</html>
